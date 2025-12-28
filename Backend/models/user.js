@@ -1,0 +1,51 @@
+const db = require('../config/database');
+
+class User {
+    constructor(roleId, email, password, firstName, lastName, phone) {
+        this.roleId = roleId;
+        this.email = email;
+        this.password = password;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.phone = phone;
+    }
+
+    save() {
+        return db.execute(
+            `INSERT INTO User (Role_id, Email, Password, FirstName, LastName, Phone)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+            [this.roleId, this.email, this.password, this.firstName, this.lastName, this.phone ?? null]
+        );
+    }
+
+    static findByEmail(email) {
+        return db.execute(
+            `SELECT u.*, r.Role
+       FROM User u
+       JOIN Role r ON r.id = u.Role_id
+       WHERE u.Email = ?`,
+            [email]
+        );
+    }
+
+    static findById(id) {
+        return db.execute(
+            `SELECT u.*, r.Role
+       FROM User u
+       JOIN Role r ON r.id = u.Role_id
+       WHERE u.Id = ?`,
+            [id]
+        );
+    }
+
+    static fetchAll() {
+        return db.execute(
+            `SELECT u.Id, u.Email, u.FirstName, u.LastName, u.Phone, r.Role
+       FROM User u
+       JOIN Role r ON r.id = u.Role_id
+       ORDER BY u.Id DESC`
+        );
+    }
+}
+
+module.exports = User;
