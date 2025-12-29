@@ -46,6 +46,16 @@ class User {
        ORDER BY u.Id DESC`
         );
     }
+    static fetchMechanics() {
+        return db.execute(
+            `SELECT u.Id, u.FirstName, u.LastName, u.Email
+     FROM User u
+     JOIN Role r ON r.id = u.Role_id
+     WHERE r.Role = 'Mechanic'
+     ORDER BY u.LastName, u.FirstName`
+        );
+    }
+
 }
 
 module.exports = User;

@@ -12,7 +12,7 @@ const workOrderAssignedRoutes=require('./routes/workOrderAssigment');
 const app=express();
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+
 
 app.use('/api', workOrderRoutes);
 app.use('/api',vehicleRoutes);

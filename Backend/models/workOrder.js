@@ -46,6 +46,41 @@ class WorkOrder {
             [id]
         );
     }
+    static fetchByCustomerId(customerUserId) {
+        return db.execute(
+            `
+    SELECT 
+      wo.Id, wo.CreatedAt, wo.Description, wo.EstimatedCost, wo.FinalCost,
+      s.Status,
+      v.Brand, v.Model, v.PlateNumber
+    FROM WorkOrder wo
+    JOIN Status s ON s.Id = wo.Status_Id
+    JOIN Vehicle v ON v.Id = wo.Vehicle_Id
+    WHERE wo.CustomerUser_Id = ?
+    ORDER BY wo.CreatedAt DESC
+    `,
+            [customerUserId]
+        );
+    }
+    static update(id, statusId, description, estimatedCost, finalCost) {
+        return db.execute(
+            `UPDATE WorkOrder
+     SET Status_Id = ?,
+         Description = ?,
+         EstimatedCost = ?,
+         FinalCost = ?
+     WHERE Id = ?`,
+            [
+                statusId,
+                description ?? null,
+                estimatedCost ?? null,
+                finalCost ?? null,
+                id
+            ]
+        );
+    }
+
 }
+
 
 module.exports = WorkOrder;

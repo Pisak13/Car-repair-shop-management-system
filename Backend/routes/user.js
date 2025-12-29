@@ -4,5 +4,7 @@ const usersController = require('../controllers/userController');
 
 router.get('/users', usersController.getUsers);
 router.post('/users', usersController.postAddUser);
+router.get('/users/mechanics', usersController.getMechanics);
+
 
 module.exports = router;

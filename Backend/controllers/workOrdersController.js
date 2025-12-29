@@ -41,3 +41,34 @@ exports.postAddWorkOrder = (req, res) => {
             res.status(500).json({ message: 'DB error', error: err.message });
         });
 };
+exports.getWorkOrdersByCustomer = (req, res) => {
+    const customerUserId = req.params.customerUserId;
+
+    WorkOrder.fetchByCustomerId(customerUserId)
+        .then(([rows]) => res.json(rows))
+        .catch(err => {
+            console.log(err);
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
+exports.putUpdateWorkOrder = (req, res) => {
+    const id = req.params.id;
+    const { statusId, description, estimatedCost, finalCost } = req.body;
+
+    if (!statusId) {
+        return res.status(400).json({ message: 'statusId is required' });
+    }
+
+    WorkOrder.update(id, statusId, description, estimatedCost, finalCost)
+        .then(([result]) => {
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ message: 'WorkOrder not found' });
+            }
+            res.json({ message: 'Updated' });
+        })
+        .catch(err => {
+            console.log(err);
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
+

@@ -34,3 +34,12 @@ exports.postAddUser = (req, res) => {
             res.status(500).json({ message: 'DB error', error: err.message });
         });
 };
+exports.getMechanics = (req, res) => {
+    User.fetchMechanics()
+        .then(([rows]) => res.json(rows))
+        .catch(err => {
+            console.log(err);
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
+
