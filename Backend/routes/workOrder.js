@@ -7,6 +7,8 @@ router.get('/workorders/:id', workOrdersController.getWorkOrderDetails);
 router.post('/workorders', workOrdersController.postAddWorkOrder);
 router.get('/customers/:customerUserId/workorders', workOrdersController.getWorkOrdersByCustomer);
 router.put('/workorders/:id', workOrdersController.putUpdateWorkOrder);
+router.delete('/workorders/:id', workOrdersController.deleteWorkOrder);
+router.get('/workorders/:id/assignments', workOrdersController.getWorkOrderAssignments);
 
 
 

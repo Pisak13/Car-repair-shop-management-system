@@ -61,6 +61,10 @@ class Vehicle {
             [ownerUserId]
         );
     }
+    static deleteById(id) {
+        return db.execute('DELETE FROM Vehicle WHERE Id = ?', [id]);
+    }
+
 }
 
 module.exports = Vehicle;

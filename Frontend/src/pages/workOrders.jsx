@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
-import { apiGet } from '../services/api';
+import { apiGet,apiDelete } from '../services/api';
+import { Link } from 'react-router-dom';
 
+async function onDelete(id) {
+    if (!confirm(`Usunąć zlecenie ID=${id}?`)) return;
+    try {
+        await apiDelete(`/workorders/${id}`);
+        load(); // odśwież listę
+    } catch (err) {
+        setError(String(err.message));
+    }
+}
 export default function WorkOrders() {
     const [orders, setOrders] = useState([]);
     const [error, setError] = useState('');
@@ -36,6 +46,9 @@ export default function WorkOrders() {
                         <td>{o.PlateNumber}</td>
                         <td>{o.EstimatedCost ?? '-'}</td>
                         <td>{o.FinalCost ?? '-'}</td>
+                        <td><button onClick={() => onDelete(o.Id)}>Usuń</button></td>
+                        <td><Link to={`/workorders/${o.Id}`}>Szczegóły</Link></td>
+
                     </tr>
                 ))}
                 </tbody>

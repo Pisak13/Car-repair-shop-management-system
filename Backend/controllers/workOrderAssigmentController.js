@@ -46,3 +46,39 @@ exports.putUpdateHours = (req, res) => {
             res.status(500).json({ message: 'DB error', error: err.message });
         });
 };
+exports.deleteAssignment = (req, res) => {
+    const id = req.params.id;
+
+    WorkOrderAssigment.deleteById(id)
+        .then(([result]) => {
+            if (result.affectedRows === 0) return res.status(404).json({ message: 'Assignment not found' });
+            res.json({ message: 'Assignment deleted' });
+        })
+        .catch(err => {
+            console.log(err);
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
+exports.putUpdateAssignmentHours = (req, res) => {
+    const id = req.params.id;
+    const { plannedHours, actualHours } = req.body;
+
+    // plannedHours i actualHours mogą być null, więc walidujemy tylko typ jeśli podane
+    const ph = plannedHours === null || plannedHours === undefined ? null : Number(plannedHours);
+    const ah = actualHours === null || actualHours === undefined ? null : Number(actualHours);
+
+    if (ph !== null && Number.isNaN(ph)) return res.status(400).json({ message: 'plannedHours must be a number or null' });
+    if (ah !== null && Number.isNaN(ah)) return res.status(400).json({ message: 'actualHours must be a number or null' });
+
+    WorkOrderAssigment.updateHours(id, ph, ah)
+        .then(([result]) => {
+            if (result.affectedRows === 0) return res.status(404).json({ message: 'Assignment not found' });
+            res.json({ message: 'Assignment updated' });
+        })
+        .catch(err => {
+            console.log(err);
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
+
+

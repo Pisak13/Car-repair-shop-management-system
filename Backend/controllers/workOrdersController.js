@@ -1,4 +1,5 @@
 const WorkOrder = require('../models/workOrder');
+const WorkOrderAssigment = require('../models/workOrderAssigment');
 
 exports.getWorkOrders = (req, res) => {
     WorkOrder.fetchAll()
@@ -66,6 +67,38 @@ exports.putUpdateWorkOrder = (req, res) => {
             }
             res.json({ message: 'Updated' });
         })
+        .catch(err => {
+            console.log(err);
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
+exports.deleteWorkOrder = (req, res) => {
+    const id = req.params.id;
+
+    WorkOrder.deleteById(id)
+        .then(([result]) => {
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ message: 'WorkOrder not found' });
+            }
+            res.json({ message: 'WorkOrder deleted' });
+        })
+        .catch(err => {
+            console.log(err);
+
+            if (err.code === 'ER_ROW_IS_REFERENCED_2' || err.errno === 1451) {
+                return res.status(409).json({
+                    message: 'Nie można usunąć zlecenia, bo ma powiązane przydziały (WorkOrderAssigment).'
+                });
+            }
+
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
+exports.getWorkOrderAssignments = (req, res) => {
+    const id = req.params.id;
+
+    WorkOrderAssigment.fetchByWorkOrderId(id)
+        .then(([rows]) => res.json(rows))
         .catch(err => {
             console.log(err);
             res.status(500).json({ message: 'DB error', error: err.message });

@@ -55,6 +55,10 @@ class User {
      ORDER BY u.LastName, u.FirstName`
         );
     }
+    static deleteById(id) {
+        return db.execute('DELETE FROM User WHERE Id = ?', [id]);
+    }
+
 
 }
 

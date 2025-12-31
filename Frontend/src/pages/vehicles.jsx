@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react';
-import { apiGet } from '../services/api';
+import { apiGet,apiDelete } from '../services/api';
 
+async function onDelete(id) {
+    if (!confirm(`Usunąć pojazd ID=${id}?`)) return;
+    try {
+        await apiDelete(`/vehicles/${id}`);
+        load(); // funkcja pobierająca listę
+    } catch (err) {
+        setError(String(err.message));
+    }
+}
 export default function Vehicles() {
     const [vehicles, setVehicles] = useState([]);
     const [error, setError] = useState('');
@@ -36,6 +45,8 @@ export default function Vehicles() {
                         <td>{v.PlateNumber}</td>
                         <td>{v.Year}</td>
                         <td>{v.Mileage}</td>
+                        <td><button onClick={() => onDelete(v.Id)}>Usuń</button></td>
+
                     </tr>
                 ))}
                 </tbody>

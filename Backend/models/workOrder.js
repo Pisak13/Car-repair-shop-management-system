@@ -79,6 +79,9 @@ class WorkOrder {
             ]
         );
     }
+    static deleteById(id) {
+        return db.execute('DELETE FROM WorkOrder WHERE Id = ?', [id]);
+    }
 
 }
 

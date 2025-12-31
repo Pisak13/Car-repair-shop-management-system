@@ -27,3 +27,12 @@ export async function apiPut(path, body) {
     if (!res.ok) throw new Error(await res.text());
     return res.json();
 }
+export async function apiDelete(path) {
+    const res = await fetch(`${API_BASE}${path}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' }
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return res.json();
+}
+

@@ -66,3 +66,25 @@ exports.postAddVehicle = (req, res) => {
             res.status(500).json({ message: 'DB error', error: err.message });
         });
 };
+exports.deleteVehicle = (req, res) => {
+    const id = req.params.id;
+
+    Vehicle.deleteById(id)
+        .then(([result]) => {
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ message: 'Vehicle not found' });
+            }
+            res.json({ message: 'Vehicle deleted' });
+        })
+        .catch(err => {
+            console.log(err);
+
+            if (err.code === 'ER_ROW_IS_REFERENCED_2' || err.errno === 1451) {
+                return res.status(409).json({
+                    message: 'Nie można usunąć pojazdu, bo ma powiązane zlecenia (WorkOrder).'
+                });
+            }
+
+            res.status(500).json({ message: 'DB error', error: err.message });
+        });
+};
