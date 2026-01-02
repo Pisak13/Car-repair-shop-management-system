@@ -1,5 +1,7 @@
 import React from 'react';
+import './i18n';
 import ReactDOM from 'react-dom/client';
+import './styles.css';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import AppLayout from "./layouts/appLayout.jsx";
 import Dashboard from './pages/dashboard.jsx';

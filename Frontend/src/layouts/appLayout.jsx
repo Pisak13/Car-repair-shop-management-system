@@ -1,75 +1,98 @@
 import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { getUser, logout } from '../services/auth';
+import { useTranslation } from 'react-i18next';
+import i18n from '../i18n';
 
 export default function AppLayout() {
     const user = getUser();
     const nav = useNavigate();
+    const { t } = useTranslation();
+
+    function setLang(lang) {
+        i18n.changeLanguage(lang);
+        localStorage.setItem('lang', lang);
+    }
 
     function logoutNow() {
         logout();
-        nav('/'); // bez przeładowania
+        nav('/');
     }
 
     return (
         <div style={{ display: 'flex', minHeight: '100vh' }}>
-            {/* Sidebar */}
             <aside style={{ width: 260, borderRight: '1px solid #ddd', padding: 16 }}>
-                <h3 style={{ marginTop: 0 }}>AutoSerwis</h3>
+                <h3>{t('appTitle')}</h3>
 
                 {user ? (
                     <>
                         <p style={{ marginTop: 0 }}>
                             <b>{user.firstName} {user.lastName}</b><br />
-                            <small>{user.role}</small>
+
                         </p>
 
-                        {/* Menu zależne od roli */}
                         {user.role === 'Customer' && (
-                            <ul>
-                                <li><Link to="/dashboard">Dashboard</Link></li>
-                                <li><Link to="/my/vehicles">Moje pojazdy</Link></li>
-                                <li><Link to="/my/vehicles/add">Dodaj pojazd</Link></li>
-                                <li><Link to="/my/workorders">Moje zlecenia</Link></li>
-                            </ul>
+                            <>
+                                <h4 style={{ marginBottom: 6 }}>{t('customerPanel')}</h4>
+                                <ul>
+                                    <li><Link to="/dashboard">{t('dashboard')}</Link></li>
+                                    <li><Link to="/my/vehicles">{t('myVehicles')}</Link></li>
+                                    <li><Link to="/my/vehicles/add">{t('addVehicle')}</Link></li>
+                                    <li><Link to="/my/workorders">{t('myWorkOrders')}</Link></li>
+                                </ul>
+                            </>
                         )}
 
                         {user.role === 'Mechanic' && (
-                            <ul>
-                                <li><Link to="/dashboard">Dashboard</Link></li>
-                                <li><Link to="/vehicles">Pojazdy</Link></li>
-                                <li><Link to="/vehicles/add">Dodaj pojazd</Link></li>
-                                <li><Link to="/workorders">Zlecenia</Link></li>
-                                <li><Link to="/workorders/add">Utwórz zlecenie</Link></li>
-                                <li><Link to="/workorders/update">Aktualizuj zlecenie</Link></li>
-                                <li><Link to="/assignments/add">Przydziel mechanika</Link></li>
-                            </ul>
+                            <>
+                                <h4 style={{ marginBottom: 6 }}>{t('mechanicPanel')}</h4>
+                                <ul>
+                                    <li><Link to="/dashboard">{t('dashboard')}</Link></li>
+                                    <li><Link to="/vehicles">{t('allVehicles')}</Link></li>
+                                    <li><Link to="/vehicles/add">{t('addVehicle')}</Link></li>
+                                    <li><Link to="/workorders">{t('workOrders')}</Link></li>
+                                    <li><Link to="/workorders/add">{t('addWorkOrder')}</Link></li>
+                                    <li><Link to="/workorders/update">{t('updateWorkOrder')}</Link></li>
+                                    <li><Link to="/assignments/add">{t('assignMechanic')}</Link></li>
+                                </ul>
+
+                            </>
                         )}
 
                         {user.role === 'Admin' && (
-                            <ul>
-                                <li><Link to="/dashboard">Dashboard</Link></li>
-                                <li><Link to="/vehicles">Pojazdy</Link></li>
-                                <li><Link to="/vehicles/add">Dodaj pojazd</Link></li>
-                                <li><Link to="/workorders">Zlecenia</Link></li>
-                                <li><Link to="/workorders/add">Utwórz zlecenie</Link></li>
-                                <li><Link to="/workorders/update">Aktualizuj zlecenie</Link></li>
-                                <li><Link to="/assignments/add">Przydziel mechanika</Link></li>
-                                <li><Link to="/admin/users">Użytkownicy</Link></li>
-                                <li><Link to="/admin/users/add">Dodaj użytkownika</Link></li>
-                            </ul>
+                            <>
+                                <h4 style={{ marginBottom: 6 }}>{t('adminPanel')}</h4>
+                                <ul>
+                                    <li><Link to="/dashboard">{t('dashboard')}</Link></li>
+                                    <li><Link to="/vehicles">{t('allVehicles')}</Link></li>
+                                    <li><Link to="/vehicles/add">{t('addVehicle')}</Link></li>
+                                    <li><Link to="/workorders">{t('workOrders')}</Link></li>
+                                    <li><Link to="/workorders/add">{t('addWorkOrder')}</Link></li>
+                                    <li><Link to="/workorders/update">{t('updateWorkOrder')}</Link></li>
+                                    <li><Link to="/assignments/add">{t('assignMechanic')}</Link></li>
+                                    <li><Link to="/admin/users">{t('users')}</Link></li>
+                                    <li><Link to="/admin/users/add">{t('addUser')}</Link></li>
+                                </ul>
+                            </>
                         )}
 
-                        <button onClick={logoutNow} style={{ marginTop: 12 }}>Wyloguj</button>
+                        <div style={{ marginTop: 16 }}>
+                            <small>{t('language')}:</small><br />
+                            <button onClick={() => setLang('pl')}>PL</button>
+                            <button onClick={() => setLang('en')} style={{ marginLeft: 8 }}>EN</button>
+                        </div>
+
+                        <button onClick={logoutNow} style={{ marginTop: 12 }}>
+                            {t('logout')}
+                        </button>
                     </>
                 ) : (
                     <ul>
-                        <li><Link to="/">Login</Link></li>
-                        <li><Link to="/register">Rejestracja</Link></li>
+                        <li><Link to="/">{t('login')}</Link></li>
+                        <li><Link to="/register">{t('register')}</Link></li>
                     </ul>
                 )}
             </aside>
 
-            {/* Content */}
             <main style={{ flex: 1, padding: 20 }}>
                 <Outlet />
             </main>

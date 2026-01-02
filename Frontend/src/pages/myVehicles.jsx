@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { apiGet } from '../services/api';
 import { getUser } from '../services/auth';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function MyVehicles() {
+    const { t } = useTranslation();
     const user = getUser();
     const [vehicles, setVehicles] = useState([]);
     const [error, setError] = useState('');
@@ -18,9 +20,10 @@ export default function MyVehicles() {
 
     return (
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
-            <h2>Moje pojazdy</h2>
+            <h2>{t('vehicles.titleMy')}</h2>
+
             <div style={{ marginBottom: 12 }}>
-                <Link to="/my/vehicles/add">+ Dodaj pojazd</Link>
+                <Link to="/my/vehicles/add">+ {t('vehicles.addBtn')}</Link>
             </div>
 
             {error && <p style={{ color: 'crimson' }}>{error}</p>}
@@ -29,12 +32,12 @@ export default function MyVehicles() {
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Marka</th>
-                    <th>Model</th>
-                    <th>Rok</th>
-                    <th>Przebieg</th>
-                    <th>Rejestracja</th>
-                    <th>VIN</th>
+                    <th>{t('vehicles.brand')}</th>
+                    <th>{t('vehicles.model')}</th>
+                    <th>{t('vehicles.year')}</th>
+                    <th>{t('vehicles.mileage')}</th>
+                    <th>{t('vehicles.plateNumber')}</th>
+                    <th>{t('vehicles.vin')}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -49,9 +52,10 @@ export default function MyVehicles() {
                         <td>{v.VIN}</td>
                     </tr>
                 ))}
+
                 {vehicles.length === 0 && (
                     <tr>
-                        <td colSpan="7" style={{ textAlign: 'center' }}>Brak pojazdów</td>
+                        <td colSpan="7" style={{ textAlign: 'center' }}>{t('common.none')}</td>
                     </tr>
                 )}
                 </tbody>

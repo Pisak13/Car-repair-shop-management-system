@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { apiPost } from '../services/api';
 import { getUser } from '../services/auth';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function AddMyVehicle() {
+    const { t } = useTranslation();
     const user = getUser();
     const nav = useNavigate();
 
@@ -45,42 +47,42 @@ export default function AddMyVehicle() {
 
     return (
         <div style={{ maxWidth: 520, margin: '30px auto' }}>
-            <h2>Dodaj mój pojazd</h2>
+            <h2>{t('vehicles.addTitle')}</h2>
 
             <form onSubmit={onSubmit}>
                 <div>
-                    <label>Marka</label>
+                    <label>{t('vehicles.brand')}</label>
                     <input style={{ width: '100%' }} value={form.brand} onChange={e => setField('brand', e.target.value)} />
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Model</label>
+                    <label>{t('vehicles.model')}</label>
                     <input style={{ width: '100%' }} value={form.model} onChange={e => setField('model', e.target.value)} />
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Rok</label>
+                    <label>{t('vehicles.year')}</label>
                     <input style={{ width: '100%' }} value={form.year} onChange={e => setField('year', e.target.value)} />
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Przebieg (km)</label>
+                    <label>{t('vehicles.mileage')}</label>
                     <input style={{ width: '100%' }} value={form.mileage} onChange={e => setField('mileage', e.target.value)} />
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Nr rejestracyjny</label>
+                    <label>{t('vehicles.plateNumber')}</label>
                     <input style={{ width: '100%' }} value={form.plateNumber} onChange={e => setField('plateNumber', e.target.value)} />
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>VIN</label>
+                    <label>{t('vehicles.vin')}</label>
                     <input style={{ width: '100%' }} value={form.vin} onChange={e => setField('vin', e.target.value)} />
                 </div>
 
                 {error && <p style={{ color: 'crimson' }}>{error}</p>}
 
-                <button style={{ marginTop: 12 }}>Zapisz</button>
+                <button style={{ marginTop: 12 }}>{t('common.save')}</button>
             </form>
         </div>
     );

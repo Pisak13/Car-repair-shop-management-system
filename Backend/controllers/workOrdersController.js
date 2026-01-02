@@ -3,9 +3,7 @@ const WorkOrderAssigment = require('../models/workOrderAssigment');
 
 exports.getWorkOrders = (req, res) => {
     WorkOrder.fetchAll()
-        .then(([rows, meta]) => {
-            res.json(rows);
-        })
+        .then(([rows]) => res.json(rows))
         .catch(err => {
             console.log(err);
             res.status(500).json({ message: 'DB error', error: err.message });

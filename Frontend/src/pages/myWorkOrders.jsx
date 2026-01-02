@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { apiGet } from '../services/api';
 import { getUser } from '../services/auth';
+import { useTranslation } from 'react-i18next';
 
 export default function MyWorkOrders() {
+    const { t } = useTranslation();
     const user = getUser();
     const [orders, setOrders] = useState([]);
     const [error, setError] = useState('');
@@ -17,7 +19,7 @@ export default function MyWorkOrders() {
 
     return (
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
-            <h2>Moje zlecenia</h2>
+            <h2>{t('workorders.titleMy')}</h2>
 
             {error && <p style={{ color: 'crimson' }}>{error}</p>}
 
@@ -25,19 +27,19 @@ export default function MyWorkOrders() {
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Data</th>
-                    <th>Status</th>
-                    <th>Pojazd</th>
-                    <th>Opis</th>
-                    <th>Szac.</th>
-                    <th>Final</th>
+                    <th>{t('workorders.createdAt')}</th>
+                    <th>{t('workorders.status')}</th>
+                    <th>{t('vehicles.titleAll')}</th>
+                    <th>{t('workorders.description')}</th>
+                    <th>{t('workorders.estimatedCost')}</th>
+                    <th>{t('workorders.finalCost')}</th>
                 </tr>
                 </thead>
                 <tbody>
                 {orders.map(o => (
                     <tr key={o.Id}>
                         <td>{o.Id}</td>
-                        <td>{new Date(o.CreatedAt).toLocaleString()}</td>
+                        <td>{o.CreatedAt ? new Date(o.CreatedAt).toLocaleString() : '-'}</td>
                         <td>{o.Status}</td>
                         <td>{o.Brand} {o.Model} ({o.PlateNumber})</td>
                         <td>{o.Description ?? '-'}</td>
@@ -45,9 +47,10 @@ export default function MyWorkOrders() {
                         <td>{o.FinalCost ?? '-'}</td>
                     </tr>
                 ))}
+
                 {orders.length === 0 && (
                     <tr>
-                        <td colSpan="7" style={{ textAlign: 'center' }}>Brak zleceń</td>
+                        <td colSpan="7" style={{ textAlign: 'center' }}>{t('common.none')}</td>
                     </tr>
                 )}
                 </tbody>

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { apiGet, apiPut } from '../services/api';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function UpdateWorkOrder() {
     const nav = useNavigate();
+    const { t } = useTranslation();
 
     const [workOrders, setWorkOrders] = useState([]);
     const [selectedId, setSelectedId] = useState('');
@@ -17,24 +19,19 @@ export default function UpdateWorkOrder() {
 
     useEffect(() => {
         apiGet('/workorders')
-            .then(data => {
-                setWorkOrders(data);
-            })
+            .then(data => setWorkOrders(data))
             .catch(err => setError(String(err.message)));
     }, []);
 
-    // gdy wybierzesz zlecenie — wypełnij pola
+    // po wyborze zlecenia
     useEffect(() => {
-        setInfo('');
         setError('');
+        setInfo('');
         if (!selectedId) return;
 
         const wo = workOrders.find(x => String(x.Id) === String(selectedId));
         if (!wo) return;
 
-        // status w liście jest nazwą, więc tutaj ustawiamy ręcznie domyślny
-        // Najlepiej byłoby mieć Status_Id w GET /workorders. Jeśli nie masz,
-        // to zostawiamy wybór statusu ręcznie.
         setDescription(wo.Description ?? '');
         setFinalCost(wo.FinalCost ?? '');
     }, [selectedId, workOrders]);
@@ -45,7 +42,7 @@ export default function UpdateWorkOrder() {
         setInfo('');
 
         if (!selectedId) {
-            setError('Wybierz zlecenie');
+            setError(t('workorders.selectOrderError'));
             return;
         }
 
@@ -56,9 +53,7 @@ export default function UpdateWorkOrder() {
                 finalCost: finalCost === '' ? null : Number(finalCost)
             });
 
-            setInfo('Zapisano zmiany ✅');
-            // opcjonalnie wróć do listy:
-            // nav('/workorders');
+            setInfo(t('workorders.saveSuccess'));
         } catch (err) {
             setError(String(err.message));
         }
@@ -66,20 +61,20 @@ export default function UpdateWorkOrder() {
 
     return (
         <div style={{ maxWidth: 520, margin: '30px auto' }}>
-            <h2>Aktualizuj zlecenie</h2>
+            <h2>{t('workorders.updateTitle')}</h2>
 
             {error && <p style={{ color: 'crimson' }}>{error}</p>}
             {info && <p style={{ color: 'green' }}>{info}</p>}
 
             <form onSubmit={onSubmit}>
                 <div>
-                    <label>Zlecenie</label>
+                    <label>{t('workorders.selectOrder')}</label>
                     <select
                         style={{ width: '100%' }}
                         value={selectedId}
                         onChange={e => setSelectedId(e.target.value)}
                     >
-                        <option value="">-- wybierz --</option>
+                        <option value="">{t('workorders.selectPlaceholder')}</option>
                         {workOrders.map(wo => (
                             <option key={wo.Id} value={wo.Id}>
                                 #{wo.Id} | {wo.Brand} {wo.Model} ({wo.PlateNumber}) | {wo.Status}
@@ -89,23 +84,21 @@ export default function UpdateWorkOrder() {
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Status</label>
+                    <label>{t('workorders.status')}</label>
                     <select
                         style={{ width: '100%' }}
                         value={statusId}
                         onChange={e => setStatusId(e.target.value)}
                     >
-                        <option value="1">Draft</option>
-                        <option value="2">AwaitingApproval</option>
-                        <option value="3">Approved</option>
-                        <option value="4">InProgress</option>
-                        <option value="5">Completed</option>
-                        <option value="6">Cancelled</option>
+                        {Object.entries(t('workorders.statuses', { returnObjects: true }))
+                            .map(([id, label]) => (
+                                <option key={id} value={id}>{label}</option>
+                            ))}
                     </select>
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Opis</label>
+                    <label>{t('workorders.description')}</label>
                     <textarea
                         style={{ width: '100%' }}
                         value={description}
@@ -114,7 +107,7 @@ export default function UpdateWorkOrder() {
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Koszt końcowy (FinalCost)</label>
+                    <label>{t('workorders.finalCost')}</label>
                     <input
                         style={{ width: '100%' }}
                         value={finalCost}
@@ -123,7 +116,9 @@ export default function UpdateWorkOrder() {
                     />
                 </div>
 
-                <button style={{ marginTop: 12 }}>Zapisz</button>
+                <button style={{ marginTop: 12 }}>
+                    {t('common.save')}
+                </button>
             </form>
         </div>
     );

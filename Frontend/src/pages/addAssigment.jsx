@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { apiGet, apiPost } from '../services/api';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function AddAssignment() {
+    const { t } = useTranslation();
     const nav = useNavigate();
 
     const [workOrders, setWorkOrders] = useState([]);
@@ -15,13 +17,15 @@ export default function AddAssignment() {
     const [error, setError] = useState('');
 
     useEffect(() => {
+        setError('');
+
         Promise.all([
-            apiGet('/workorders'),
-            apiGet('/users/mechanics')
+            apiGet('/workorders'),        // backend zwraca TABLICĘ
+            apiGet('/users/mechanics')    // backend zwraca TABLICĘ
         ])
             .then(([wo, mechs]) => {
-                setWorkOrders(wo);
-                setMechanics(mechs);
+                setWorkOrders(Array.isArray(wo) ? wo : []);
+                setMechanics(Array.isArray(mechs) ? mechs : []);
             })
             .catch(err => setError(String(err.message)));
     }, []);
@@ -31,7 +35,7 @@ export default function AddAssignment() {
         setError('');
 
         if (!workOrderId || !mechanicUserId) {
-            setError('Wybierz zlecenie i mechanika');
+            setError(t('assignments.pickError'));
             return;
         }
 
@@ -50,19 +54,19 @@ export default function AddAssignment() {
 
     return (
         <div style={{ maxWidth: 520, margin: '30px auto' }}>
-            <h2>Przydziel mechanika do zlecenia</h2>
+            <h2>{t('assignments.addTitle')}</h2>
 
             {error && <p style={{ color: 'crimson' }}>{error}</p>}
 
             <form onSubmit={onSubmit}>
                 <div>
-                    <label>Zlecenie</label>
+                    <label>{t('assignments.workOrder')}</label>
                     <select
                         style={{ width: '100%' }}
                         value={workOrderId}
                         onChange={e => setWorkOrderId(e.target.value)}
                     >
-                        <option value="">-- wybierz --</option>
+                        <option value="">{t('assignments.pickOption')}</option>
                         {workOrders.map(wo => (
                             <option key={wo.Id} value={wo.Id}>
                                 #{wo.Id} | {wo.Brand} {wo.Model} ({wo.PlateNumber}) | {wo.Status}
@@ -72,13 +76,13 @@ export default function AddAssignment() {
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Mechanik</label>
+                    <label>{t('assignments.mechanic')}</label>
                     <select
                         style={{ width: '100%' }}
                         value={mechanicUserId}
                         onChange={e => setMechanicUserId(e.target.value)}
                     >
-                        <option value="">-- wybierz --</option>
+                        <option value="">{t('assignments.pickOption')}</option>
                         {mechanics.map(m => (
                             <option key={m.Id} value={m.Id}>
                                 {m.FirstName} {m.LastName} ({m.Email})
@@ -88,16 +92,18 @@ export default function AddAssignment() {
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                    <label>Planowane godziny (opcjonalnie)</label>
+                    <label>{t('assignments.plannedHours')}</label>
                     <input
                         style={{ width: '100%' }}
                         value={plannedHours}
                         onChange={e => setPlannedHours(e.target.value)}
-                        placeholder="np. 2.5"
+                        placeholder="2.5"
                     />
                 </div>
 
-                <button style={{ marginTop: 12 }}>Zapisz</button>
+                <button style={{ marginTop: 12 }}>
+                    {t('common.save')}
+                </button>
             </form>
         </div>
     );

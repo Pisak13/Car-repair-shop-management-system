@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { apiGet, apiDelete, apiPut } from '../services/api';
+import { useTranslation } from 'react-i18next';
 
 export default function WorkOrderDetails() {
+    const { t } = useTranslation();
     const { id } = useParams();
 
     const [order, setOrder] = useState(null);
@@ -15,17 +17,13 @@ export default function WorkOrderDetails() {
         setError('');
         setInfo('');
 
-        // 1) Szczegóły zlecenia
         apiGet(`/workorders/${id}`)
             .then(data => setOrder(data))
             .catch(err => setError(String(err.message)));
 
-        // 2) Przydziały mechaników do zlecenia
         apiGet(`/workorders/${id}/assignments`)
             .then(rows => {
                 setAssignments(rows);
-
-                // inicjalizacja wartości inputów Planned/Actual
                 const init = {};
                 rows.forEach(a => {
                     init[a.Id] = {
@@ -46,10 +44,7 @@ export default function WorkOrderDetails() {
     function setHourField(assignmentId, field, value) {
         setHours(prev => ({
             ...prev,
-            [assignmentId]: {
-                ...prev[assignmentId],
-                [field]: value
-            }
+            [assignmentId]: { ...prev[assignmentId], [field]: value }
         }));
     }
 
@@ -59,26 +54,20 @@ export default function WorkOrderDetails() {
 
         try {
             const row = hours[assignmentId] || { plannedHours: '', actualHours: '' };
-
             const planned = row.plannedHours === '' ? null : Number(row.plannedHours);
             const actual = row.actualHours === '' ? null : Number(row.actualHours);
 
             if (planned !== null && Number.isNaN(planned)) {
-                setError('PlannedHours musi być liczbą lub puste');
+                setError(t('assignments.plannedHours') + ' - ' + t('mustBeNumber', { defaultValue: 'musi być liczbą lub puste' }));
                 return;
             }
-
             if (actual !== null && Number.isNaN(actual)) {
-                setError('ActualHours musi być liczbą lub puste');
+                setError(t('assignments.actualHours') + ' - ' + t('mustBeNumber', { defaultValue: 'musi być liczbą lub puste' }));
                 return;
             }
 
-            await apiPut(`/assignments/${assignmentId}`, {
-                plannedHours: planned,
-                actualHours: actual
-            });
-
-            setInfo('Zapisano godziny ✅');
+            await apiPut(`/assignments/${assignmentId}`, { plannedHours: planned, actualHours: actual });
+            setInfo(t('saved'));
             load();
         } catch (err) {
             setError(String(err.message));
@@ -89,11 +78,11 @@ export default function WorkOrderDetails() {
         setError('');
         setInfo('');
 
-        if (!confirm(`Usunąć przydział ID=${assignmentId}?`)) return;
+        if (!confirm(`${t('common.confirmDelete')} (ID=${assignmentId})`)) return;
 
         try {
             await apiDelete(`/assignments/${assignmentId}`);
-            setInfo('Usunięto przydział ✅');
+            setInfo(t('deleted', { defaultValue: 'Usunięto ✅' }));
             load();
         } catch (err) {
             setError(String(err.message));
@@ -102,10 +91,10 @@ export default function WorkOrderDetails() {
 
     return (
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
-            <h2>Szczegóły zlecenia #{id}</h2>
+            <h2>{t('workorders.detailsTitle')} #{id}</h2>
 
             <div style={{ marginBottom: 12 }}>
-                <Link to="/workorders">← Wróć do zleceń</Link>
+                <Link to="/workorders">← {t('common.back')}</Link>
             </div>
 
             {error && <p style={{ color: 'crimson' }}>{error}</p>}
@@ -113,28 +102,28 @@ export default function WorkOrderDetails() {
 
             {order ? (
                 <div style={{ border: '1px solid #ddd', padding: 12, marginBottom: 18 }}>
-                    <p><b>Status:</b> {order.Status}</p>
-                    <p><b>Pojazd:</b> {order.Brand} {order.Model} ({order.PlateNumber})</p>
-                    <p><b>Opis:</b> {order.Description ?? '-'}</p>
-                    <p><b>EstimatedCost:</b> {order.EstimatedCost ?? '-'}</p>
-                    <p><b>FinalCost:</b> {order.FinalCost ?? '-'}</p>
-                    <p><b>CreatedAt:</b> {order.CreatedAt ? new Date(order.CreatedAt).toLocaleString() : '-'}</p>
+                    <p><b>{t('workorders.status')}:</b> {order.Status}</p>
+                    <p><b>{t('vehicles.titleAll')}:</b> {order.Brand} {order.Model} ({order.PlateNumber})</p>
+                    <p><b>{t('workorders.description')}:</b> {order.Description ?? '-'}</p>
+                    <p><b>{t('workorders.estimatedCost')}:</b> {order.EstimatedCost ?? '-'}</p>
+                    <p><b>{t('workorders.finalCost')}:</b> {order.FinalCost ?? '-'}</p>
+                    <p><b>{t('workorders.createdAt')}:</b> {order.CreatedAt ? new Date(order.CreatedAt).toLocaleString() : '-'}</p>
                 </div>
             ) : (
-                <p>Ładowanie danych zlecenia...</p>
+                <p>{t('common.loading')}</p>
             )}
 
-            <h3>Przydzieleni mechanicy</h3>
+            <h3>{t('assignments.addTitle')}</h3>
 
             <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Mechanik</th>
-                    <th>Email</th>
-                    <th>PlannedHours</th>
-                    <th>ActualHours</th>
-                    <th>Akcje</th>
+                    <th>{t('assignments.mechanic')}</th>
+                    <th>{t('auth.email')}</th>
+                    <th>{t('assignments.plannedHours')}</th>
+                    <th>{t('assignments.actualHours')}</th>
+                    <th>{t('common.actions')}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -163,9 +152,9 @@ export default function WorkOrderDetails() {
                         </td>
 
                         <td>
-                            <button onClick={() => onSaveHours(a.Id)}>Zapisz godziny</button>
+                            <button onClick={() => onSaveHours(a.Id)}>{t('assignments.saveHours')}</button>
                             <button style={{ marginLeft: 8 }} onClick={() => onDeleteAssignment(a.Id)}>
-                                Usuń
+                                {t('common.delete')}
                             </button>
                         </td>
                     </tr>
@@ -173,7 +162,7 @@ export default function WorkOrderDetails() {
 
                 {assignments.length === 0 && (
                     <tr>
-                        <td colSpan="6" style={{ textAlign: 'center' }}>Brak przydziałów</td>
+                        <td colSpan="6" style={{ textAlign: 'center' }}>{t('assignments.noAssignments')}</td>
                     </tr>
                 )}
                 </tbody>

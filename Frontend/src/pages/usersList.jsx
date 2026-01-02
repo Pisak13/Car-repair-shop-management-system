@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { apiDelete, apiGet } from '../services/api';
+import { useTranslation } from 'react-i18next';
 
 export default function UsersList() {
+    const { t } = useTranslation();
     const [users, setUsers] = useState([]);
     const [error, setError] = useState('');
 
@@ -17,11 +19,11 @@ export default function UsersList() {
 
     async function onDelete(id) {
         setError('');
-        if (!confirm(`Na pewno usunąć użytkownika ID=${id}?`)) return;
+        if (!confirm(`${t('common.confirmDelete')} (ID=${id})`)) return;
 
         try {
             await apiDelete(`/users/${id}`);
-            load(); // odśwież listę
+            load();
         } catch (err) {
             setError(String(err.message));
         }
@@ -29,7 +31,7 @@ export default function UsersList() {
 
     return (
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
-            <h2>Użytkownicy</h2>
+            <h2>{t('admin.usersTitle')}</h2>
 
             {error && <p style={{ color: 'crimson' }}>{error}</p>}
 
@@ -37,12 +39,12 @@ export default function UsersList() {
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Rola</th>
-                    <th>Email</th>
-                    <th>Imię</th>
-                    <th>Nazwisko</th>
-                    <th>Telefon</th>
-                    <th>Akcje</th>
+                    <th>{t('admin.role')}</th>
+                    <th>{t('admin.email')}</th>
+                    <th>{t('admin.firstName')}</th>
+                    <th>{t('admin.lastName')}</th>
+                    <th>{t('admin.phone')}</th>
+                    <th>{t('common.actions')}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -55,13 +57,14 @@ export default function UsersList() {
                         <td>{u.LastName}</td>
                         <td>{u.Phone ?? '-'}</td>
                         <td>
-                            <button onClick={() => onDelete(u.Id)}>Usuń</button>
+                            <button onClick={() => onDelete(u.Id)}>{t('common.delete')}</button>
                         </td>
                     </tr>
                 ))}
+
                 {users.length === 0 && (
                     <tr>
-                        <td colSpan="7" style={{ textAlign: 'center' }}>Brak użytkowników</td>
+                        <td colSpan="7" style={{ textAlign: 'center' }}>{t('common.none')}</td>
                     </tr>
                 )}
                 </tbody>
