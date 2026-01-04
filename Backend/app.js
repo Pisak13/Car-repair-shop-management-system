@@ -22,4 +22,4 @@ app.use('/api',authRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 const PORT = Number(3000);
-app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`http://localhost:${PORT}`));

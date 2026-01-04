@@ -43,7 +43,7 @@ export default function Login() {
                     />
                 </div>
 
-                {error && <p style={{ color: 'crimson' }}>{error}</p>}
+                {error && <p style={{ color: 'red' }}>{error}</p>}
 
                 <button style={{ marginTop: 12 }}>{t('auth.signIn')}</button>
             </form>

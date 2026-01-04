@@ -58,6 +58,15 @@ class User {
     static deleteById(id) {
         return db.execute('DELETE FROM User WHERE Id = ?', [id]);
     }
+    static updateById(id, roleId, email, firstName, lastName, phone) {
+        return db.execute(
+            `UPDATE User
+     SET Role_id=?, Email=?, FirstName=?, LastName=?, Phone=?
+     WHERE Id=?`,
+            [roleId, email, firstName, lastName, phone ?? null, id]
+        );
+    }
+
 
 
 }

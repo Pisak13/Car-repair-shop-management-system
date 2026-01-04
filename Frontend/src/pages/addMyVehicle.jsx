@@ -80,7 +80,7 @@ export default function AddMyVehicle() {
                     <input style={{ width: '100%' }} value={form.vin} onChange={e => setField('vin', e.target.value)} />
                 </div>
 
-                {error && <p style={{ color: 'crimson' }}>{error}</p>}
+                {error && <p style={{ color: 'red' }}>{error}</p>}
 
                 <button style={{ marginTop: 12 }}>{t('common.save')}</button>
             </form>

@@ -64,6 +64,16 @@ class Vehicle {
     static deleteById(id) {
         return db.execute('DELETE FROM Vehicle WHERE Id = ?', [id]);
     }
+    static updateByIdForOwner(id, brand, model, year, mileage, plateNumber, vin) {
+        return db.execute(
+            `UPDATE Vehicle
+     SET Brand=?, Model=?, Year=?, Mileage=?, PlateNumber=?, VIN=?
+     WHERE Id=?`,
+            [brand, model, year, mileage, plateNumber, vin, id]
+        );
+    }
+
+
 
 }
 

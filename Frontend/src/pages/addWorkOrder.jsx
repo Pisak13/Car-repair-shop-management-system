@@ -20,10 +20,7 @@ export default function AddWorkOrder() {
         e.preventDefault();
         setError('');
 
-        if (!user || (user.role !== 'Mechanic' && user.role !== 'Admin')) {
-            setError(t('auth.invalidLogin'));
-            return;
-        }
+
 
         try {
             await apiPost('/workorders', {
@@ -36,7 +33,7 @@ export default function AddWorkOrder() {
 
             nav('/workorders');
         } catch (err) {
-            setError(t('workorders.deleteBlocked'));
+            setError('Error');
         }
     }
 
@@ -97,7 +94,7 @@ export default function AddWorkOrder() {
                     />
                 </div>
 
-                {error && <p style={{ color: 'crimson' }}>{error}</p>}
+                {error && <p style={{ color: 'red' }}>{error}</p>}
 
                 <button style={{ marginTop: 12 }}>
                     {t('common.save')}

@@ -34,7 +34,7 @@ export default function WorkOrders() {
     return (
         <div style={{ maxWidth: 1000, margin: '30px auto' }}>
             <h2>{t('workorders.titleAll')}</h2>
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
 
             <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
@@ -63,18 +63,13 @@ export default function WorkOrders() {
                         <td>{o.EstimatedCost ?? '-'}</td>
                         <td>{o.FinalCost ?? '-'}</td>
                         <td>
-                            <Link to={`/workorders/${o.Id}`}>{t('details', { defaultValue: 'Szczegóły' })}</Link>
-                            <span style={{ margin: '0 8px' }}>|</span>
+                            <Link to={`/workorders/${o.Id}`}>{t('details')}</Link>
+                            <span style={{ margin: '0 8px' }}></span>
                             <button onClick={() => onDelete(o.Id)}>{t('common.delete')}</button>
                         </td>
                     </tr>
                 ))}
 
-                {workOrders.length === 0 && (
-                    <tr>
-                        <td colSpan="9" style={{ textAlign: 'center' }}>{t('common.none')}</td>
-                    </tr>
-                )}
                 </tbody>
             </table>
         </div>

@@ -63,7 +63,7 @@ exports.putUpdateAssignmentHours = (req, res) => {
     const id = req.params.id;
     const { plannedHours, actualHours } = req.body;
 
-    // plannedHours i actualHours mogą być null, więc walidujemy tylko typ jeśli podane
+
     const ph = plannedHours === null || plannedHours === undefined ? null : Number(plannedHours);
     const ah = actualHours === null || actualHours === undefined ? null : Number(actualHours);
 

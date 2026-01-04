@@ -7,6 +7,11 @@ exports.postLogin = (req, res) => {
     if (!email || !password) {
         return res.status(400).json({ message: 'email and password required' });
     }
+    const e = String(email).trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) {
+        return res.status(400).json({ message: 'Invalid email format' });
+    }
+
 
     let loadedUser;
 
@@ -46,7 +51,6 @@ exports.postRegisterCustomer = (req, res) => {
         return res.status(400).json({ message: 'Missing required fields' });
     }
 
-    // Role_id = 1 -> customer
     const roleId = 1;
 
     bcrypt.hash(password, 10)

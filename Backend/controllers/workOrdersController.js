@@ -85,7 +85,7 @@ exports.deleteWorkOrder = (req, res) => {
 
             if (err.code === 'ER_ROW_IS_REFERENCED_2' || err.errno === 1451) {
                 return res.status(409).json({
-                    message: 'Nie można usunąć zlecenia, bo ma powiązane przydziały (WorkOrderAssigment).'
+                    message: 'Nie można usunąć zlecenia, bo ma powiązane przydziały.'
                 });
             }
 

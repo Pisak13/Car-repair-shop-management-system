@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { apiDelete, apiGet } from '../services/api';
 import { useTranslation } from 'react-i18next';
+import {Link} from "react-router-dom";
 
 export default function UsersList() {
     const { t } = useTranslation();
@@ -33,7 +34,7 @@ export default function UsersList() {
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
             <h2>{t('admin.usersTitle')}</h2>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
 
             <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
@@ -58,15 +59,12 @@ export default function UsersList() {
                         <td>{u.Phone ?? '-'}</td>
                         <td>
                             <button onClick={() => onDelete(u.Id)}>{t('common.delete')}</button>
+                            <Link to={`/admin/users/edit/${u.Id}`}>{t('vehicles.edit')}</Link>
+
                         </td>
                     </tr>
                 ))}
 
-                {users.length === 0 && (
-                    <tr>
-                        <td colSpan="7" style={{ textAlign: 'center' }}>{t('common.none')}</td>
-                    </tr>
-                )}
                 </tbody>
             </table>
         </div>

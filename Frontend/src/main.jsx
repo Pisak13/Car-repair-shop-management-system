@@ -13,17 +13,16 @@ import Register from './pages/register.jsx';
 import AddVehicle from './pages/addVehicle.jsx';
 import UsersList from './pages/UsersList.jsx';
 import AddUserAdmin from './pages/AddUserAdmin.jsx';
-
-
 import RequireAuth from './components/requireAuth';
 import RequireRole from './components/RequireRole';
-
 import MyVehicles from './pages/MyVehicles';
 import AddMyVehicle from './pages/AddMyVehicle';
 import MyWorkOrders from './pages/MyWorkOrders';
 import AddAssignment from './pages/addAssigment.jsx';
 import UpdateWorkOrder from './pages/updateWorkOrder.jsx';
 import WorkOrderDetails from './pages/WorkOrderDetails.jsx';
+import EditUserAdmin from './pages/editUserAdmin.jsx';
+import EditMyVehicle from './pages/editMyVehicle.jsx';
 
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -69,14 +68,21 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                         <RequireRole allowed={['Mechanic', 'Admin']}><AddAssignment/></RequireRole>
                     }/>
 
-
                     <Route path="/admin/users" element={
                         <RequireRole allowed={['Admin']}><UsersList/></RequireRole>
                     }/>
                     <Route path="/admin/users/add" element={
                         <RequireRole allowed={['Admin']}><AddUserAdmin/></RequireRole>
                     }/>
+                    <Route path="/admin/users/edit/:id" element={
+                        <RequireRole allowed={['Admin']}><EditUserAdmin /></RequireRole>
+                    } />
+                    <Route path="/my/vehicles/edit/:id" element={
+                        <RequireRole allowed={['Customer']}><EditMyVehicle /></RequireRole>
+                    } />
                 </Route>
+
+
 
             </Routes>
         </BrowserRouter>

@@ -27,10 +27,7 @@ export default function AddVehicle() {
         e.preventDefault();
         setError('');
 
-        if (!form.ownerUserId) {
-            setError(t('vehicles.requiredOwner'));
-            return;
-        }
+
 
         try {
             await apiPost('/vehicles', {
@@ -53,7 +50,7 @@ export default function AddVehicle() {
         <div style={{ maxWidth: 520, margin: '30px auto' }}>
             <h2>{t('vehicles.addTitle')}</h2>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
 
             <form onSubmit={onSubmit}>
                 <div>

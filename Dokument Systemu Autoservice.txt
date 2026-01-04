@@ -1,0 +1,68 @@
+1.Wykaz zaimplementowanej funkcjonalności wraz z kontrolą dostępu
+
+Rejestracja klienta-dostępna dla gościa
+
+Logowanie użytkownika-dostępne dla gościa
+
+Wylogowanie użytkownika-Klient, Mechanik, Admin
+
+Zmiana języka interfejsu (PL / EN)
+
+Wyświetlanie listy własnych pojazdów-Klient
+
+Dodawanie nowego pojazdu-Klient, Mechanik, Admin
+
+Edycja danych własnego pojazdu-Klient
+
+Usuwanie pojazdu-Klient, Mechanik, Admin
+
+Wyświetlanie listy własnych zleceń napraw-Klient
+
+Wyświetlanie wszystkich pojazdów w systemie-Mechanik,Admin
+
+Dodawanie pojazdu dla klienta-Mechanik, Admin
+
+Wyświetlanie listy wszystkich zleceń-Mechanik, Admin
+
+Tworzenie nowego zlecenia naprawy-Mechanik, Admin
+
+Wyświetlanie szczegółów zlecenia-Mechanik, Admin
+
+Aktualizacja statusu i kosztów zlecenia-Mechanik, Admin
+
+Przydzielanie mechanika do zlecenia-Mechanik, Admin
+
+Aktualizacja przepracowanych godzin w przydziale-Mechanik, Admin
+
+Wyświetlanie listy wszystkich użytkowników-Admin
+
+Dodawanie nowych użytkowników-Admin
+
+Edycja danych użytkownika-Admin
+
+Usuwanie użytkowników-Admin
+
+
+2.Uruchomienie systemu
+
+1.1.Utworzyć bazę danych z pliku 'Baza_Danych_I_Dane.sql'
+
+2.1.skonfiguraować połączenie w pliku 'database.js', który
+znajduję się 'Backend/config/database.js'
+
+3.1.Uruchomić plik run.bat, który pobierze wszystkie zależności i uruchomi serwery node.js i react.
+
+
+
+3.Przykładowe email i hasła w bazie danych:
+
+1.1.Konto Admina
+email--- admin@autoservice.pl , Hasło---admin
+
+2.1.Konta Mechaników
+email mechanik@autoservice.pl, Hasło---mechanik
+email mechanik2@autoservice.pl, Hasło---mechanik2
+
+3.1.Konta Klientów
+email klient1@mail.pl, Hasło---klient
+email klient2@mail.pl, Hasło---klient2

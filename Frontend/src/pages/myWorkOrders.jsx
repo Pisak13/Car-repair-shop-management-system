@@ -21,7 +21,7 @@ export default function MyWorkOrders() {
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
             <h2>{t('workorders.titleMy')}</h2>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
 
             <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
@@ -48,11 +48,7 @@ export default function MyWorkOrders() {
                     </tr>
                 ))}
 
-                {orders.length === 0 && (
-                    <tr>
-                        <td colSpan="7" style={{ textAlign: 'center' }}>{t('common.none')}</td>
-                    </tr>
-                )}
+
                 </tbody>
             </table>
         </div>

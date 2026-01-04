@@ -38,7 +38,7 @@ export default function AddUserAdmin() {
                 phone: form.phone || null
             });
 
-            setInfo('✅');
+
             nav('/admin/users');
         } catch (err) {
             setError(String(err.message));
@@ -49,7 +49,7 @@ export default function AddUserAdmin() {
         <div style={{ maxWidth: 520, margin: '30px auto' }}>
             <h2>{t('admin.addUserTitle')}</h2>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
             {info && <p style={{ color: 'green' }}>{info}</p>}
 
             <form onSubmit={onSubmit}>

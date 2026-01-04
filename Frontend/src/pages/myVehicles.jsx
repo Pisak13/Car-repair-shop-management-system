@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { apiGet } from '../services/api';
+import {apiDelete, apiGet} from '../services/api';
 import { getUser } from '../services/auth';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,13 @@ export default function MyVehicles() {
     const [vehicles, setVehicles] = useState([]);
     const [error, setError] = useState('');
 
+    function load() {
+        apiGet('/vehicles')
+            .then(setVehicles)
+            .catch(() => setError(t('vehiclesFetchError')));
+    }
+
+
     useEffect(() => {
         if (!user) return;
 
@@ -17,6 +24,18 @@ export default function MyVehicles() {
             .then(setVehicles)
             .catch(err => setError(String(err.message)));
     }, [user]);
+
+    async function onDelete(id) {
+        setError('');
+        if (!confirm(`${t('common.confirmDelete')} (ID=${id})`)) return;
+
+        try {
+            await apiDelete(`/vehicles/${id}`);
+            load();
+        } catch (err) {
+            setError(String(err.message));
+        }
+    }
 
     return (
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
@@ -26,9 +45,9 @@ export default function MyVehicles() {
                 <Link to="/my/vehicles/add">+ {t('vehicles.addBtn')}</Link>
             </div>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
 
-            <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <table border="1" cellPadding="9" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -38,6 +57,8 @@ export default function MyVehicles() {
                     <th>{t('vehicles.mileage')}</th>
                     <th>{t('vehicles.plateNumber')}</th>
                     <th>{t('vehicles.vin')}</th>
+                    <th>{t('common.actions')}</th>
+                    <th>{t('common.actions')}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -50,14 +71,14 @@ export default function MyVehicles() {
                         <td>{v.Mileage}</td>
                         <td>{v.PlateNumber}</td>
                         <td>{v.VIN}</td>
+                        <td><Link to={`/my/vehicles/edit/${v.Id}`}>{t('vehicles.edit')}</Link></td>
+                        <td>
+                            <button onClick={() => onDelete(v.Id)}>{t('common.delete')}</button>
+                        </td>
                     </tr>
                 ))}
 
-                {vehicles.length === 0 && (
-                    <tr>
-                        <td colSpan="7" style={{ textAlign: 'center' }}>{t('common.none')}</td>
-                    </tr>
-                )}
+
                 </tbody>
             </table>
         </div>

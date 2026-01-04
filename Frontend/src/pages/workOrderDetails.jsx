@@ -38,7 +38,6 @@ export default function WorkOrderDetails() {
 
     useEffect(() => {
         load();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [id]);
 
     function setHourField(assignmentId, field, value) {
@@ -58,11 +57,11 @@ export default function WorkOrderDetails() {
             const actual = row.actualHours === '' ? null : Number(row.actualHours);
 
             if (planned !== null && Number.isNaN(planned)) {
-                setError(t('assignments.plannedHours') + ' - ' + t('mustBeNumber', { defaultValue: 'musi być liczbą lub puste' }));
+                setError(t('assignments.plannedHours') + ' - ' + 'musi być liczbą lub puste');
                 return;
             }
             if (actual !== null && Number.isNaN(actual)) {
-                setError(t('assignments.actualHours') + ' - ' + t('mustBeNumber', { defaultValue: 'musi być liczbą lub puste' }));
+                setError(t('assignments.actualHours') + ' - ' + 'musi być liczbą lub puste');
                 return;
             }
 
@@ -82,7 +81,7 @@ export default function WorkOrderDetails() {
 
         try {
             await apiDelete(`/assignments/${assignmentId}`);
-            setInfo(t('deleted', { defaultValue: 'Usunięto ✅' }));
+            setInfo(t('deleted'));
             load();
         } catch (err) {
             setError(String(err.message));
@@ -97,7 +96,7 @@ export default function WorkOrderDetails() {
                 <Link to="/workorders">← {t('common.back')}</Link>
             </div>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
             {info && <p style={{ color: 'green' }}>{info}</p>}
 
             {order ? (
@@ -160,11 +159,7 @@ export default function WorkOrderDetails() {
                     </tr>
                 ))}
 
-                {assignments.length === 0 && (
-                    <tr>
-                        <td colSpan="6" style={{ textAlign: 'center' }}>{t('assignments.noAssignments')}</td>
-                    </tr>
-                )}
+
                 </tbody>
             </table>
         </div>

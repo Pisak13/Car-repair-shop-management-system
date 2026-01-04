@@ -10,12 +10,11 @@ export default function Vehicles() {
     function load() {
         apiGet('/vehicles')
             .then(setVehicles)
-            .catch(() => setError(t('vehiclesFetchError', { defaultValue: 'Nie udało się pobrać pojazdów' })));
+            .catch(() => setError(t('vehiclesFetchError')));
     }
 
     useEffect(() => {
         load();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     async function onDelete(id) {

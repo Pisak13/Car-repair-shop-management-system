@@ -81,10 +81,36 @@ exports.deleteVehicle = (req, res) => {
 
             if (err.code === 'ER_ROW_IS_REFERENCED_2' || err.errno === 1451) {
                 return res.status(409).json({
-                    message: 'Nie można usunąć pojazdu, bo ma powiązane zlecenia (WorkOrder).'
+                    message: 'Nie można usunąć pojazdu, bo ma powiązane zlecenia.'
                 });
             }
 
             res.status(500).json({ message: 'DB error', error: err.message });
         });
 };
+exports.putUpdateMyVehicle = (req, res) => {
+    const id = parseInt(req.params.id, 10);
+
+    if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ message: 'Invalid vehicle id' });
+
+    const brand = (req.body.brand || '').trim();
+    const model = (req.body.model || '').trim();
+    const plateNumber = (req.body.plateNumber || '').trim();
+    const vin = (req.body.vin || '').trim();
+    const year = parseInt(req.body.year, 10);
+    const mileage = parseInt(req.body.mileage, 10);
+
+    Vehicle.findById(id)
+        .then(([rows]) => {
+            const vehicle = rows[0];
+            if (!vehicle) return res.status(404).json({ message: 'Not found' });
+
+
+
+            return Vehicle.updateByIdForOwner(id, brand, model, year, mileage, plateNumber, vin)
+                .then(() => res.json({ message: 'Updated' }));
+        })
+        .catch(err => res.status(500).json({ message: 'DB error', error: err.message }));
+};
+
+

@@ -23,7 +23,7 @@ export default function UpdateWorkOrder() {
             .catch(err => setError(String(err.message)));
     }, []);
 
-    // po wyborze zlecenia
+
     useEffect(() => {
         setError('');
         setInfo('');
@@ -63,7 +63,7 @@ export default function UpdateWorkOrder() {
         <div style={{ maxWidth: 520, margin: '30px auto' }}>
             <h2>{t('workorders.updateTitle')}</h2>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
             {info && <p style={{ color: 'green' }}>{info}</p>}
 
             <form onSubmit={onSubmit}>

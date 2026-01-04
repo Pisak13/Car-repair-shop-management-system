@@ -68,7 +68,7 @@ export default function Register() {
                     <input style={{ width: '100%' }} value={form.phone} onChange={e => setField('phone', e.target.value)} />
                 </div>
 
-                {error && <p style={{ color: 'crimson' }}>{error}</p>}
+                {error && <p style={{ color: 'red' }}>{error}</p>}
 
                 <button style={{ marginTop: 12 }}>{t('auth.signUp')}</button>
             </form>

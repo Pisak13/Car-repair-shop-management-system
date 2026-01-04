@@ -20,8 +20,8 @@ export default function AddAssignment() {
         setError('');
 
         Promise.all([
-            apiGet('/workorders'),        // backend zwraca TABLICĘ
-            apiGet('/users/mechanics')    // backend zwraca TABLICĘ
+            apiGet('/workorders'),
+            apiGet('/users/mechanics')
         ])
             .then(([wo, mechs]) => {
                 setWorkOrders(Array.isArray(wo) ? wo : []);
@@ -56,7 +56,7 @@ export default function AddAssignment() {
         <div style={{ maxWidth: 520, margin: '30px auto' }}>
             <h2>{t('assignments.addTitle')}</h2>
 
-            {error && <p style={{ color: 'crimson' }}>{error}</p>}
+            {error && <p style={{ color: 'red' }}>{error}</p>}
 
             <form onSubmit={onSubmit}>
                 <div>

@@ -7,7 +7,7 @@ const resources = {
             appTitle: 'AutoSerwis',
             language: 'Język',
 
-            // ===== ALIASY (dla AppLayout i starszych komponentów) =====
+
             dashboard: 'Panel',
             login: 'Zaloguj',
             register: 'Rejestracja',
@@ -32,8 +32,9 @@ const resources = {
             save: 'Zapisz',
             delete: 'Usuń',
             details: 'Szczegóły',
+            deleted:'Usunięto',
 
-            // ===== AUTH =====
+
             auth: {
                 loginTitle: 'Logowanie',
                 registerTitle: 'Rejestracja',
@@ -50,7 +51,7 @@ const resources = {
                 registerError: 'Nie udało się zarejestrować (email zajęty lub błędne dane)'
             },
 
-            // ===== COMMON =====
+
             common: {
                 back: 'Wróć',
                 save: 'Zapisz',
@@ -63,11 +64,13 @@ const resources = {
                 no: 'Nie'
             },
 
-            // ===== VEHICLES =====
+
             vehicles: {
                 titleAll: 'Wszystkie pojazdy',
                 titleMy: 'Moje pojazdy',
                 addTitle: 'Dodaj pojazd',
+                editTitle: 'Edytuj mój pojazd',
+                edit:'Edytuj',
                 ownerUserId: 'ID właściciela',
                 brand: 'Marka',
                 model: 'Model',
@@ -80,7 +83,7 @@ const resources = {
                 deleteBlocked: 'Nie można usunąć pojazdu – ma powiązane zlecenia'
             },
 
-            // ===== WORK ORDERS =====
+
             workorders: {
 
                 selectOrder: 'Zlecenie',
@@ -115,7 +118,7 @@ const resources = {
                 }
             },
 
-            // ===== ASSIGNMENTS =====
+
             assignments: {
                 addTitle: 'Przydziel mechanika',
                 workOrder: 'Zlecenie',
@@ -129,10 +132,11 @@ const resources = {
                 pickOption: '-- wybierz --'
             },
 
-            // ===== ADMIN =====
+
             admin: {
                 usersTitle: 'Użytkownicy',
                 addUserTitle: 'Dodaj użytkownika',
+                editUser:'Edytuj użytkownika',
                 role: 'Rola',
                 roles: {
                     customer: 'Klient',
@@ -176,6 +180,7 @@ const resources = {
             save: 'Save',
             delete: 'Delete',
             details: 'Details',
+            deleted:'Usunięto',
 
             auth: {
                 loginTitle: 'Login',
@@ -209,6 +214,8 @@ const resources = {
                 titleAll: 'All vehicles',
                 titleMy: 'My vehicles',
                 addTitle: 'Add vehicle',
+                editTitle: 'Edit my vehicle',
+                edit:'Edit',
                 ownerUserId: 'Owner ID',
                 brand: 'Brand',
                 model: 'Model',
@@ -268,6 +275,7 @@ const resources = {
             admin: {
                 usersTitle: 'Users',
                 addUserTitle: 'Add user',
+                editUser:'Edit user',
                 role: 'Role',
                 roles: {
                     customer: 'Customer',

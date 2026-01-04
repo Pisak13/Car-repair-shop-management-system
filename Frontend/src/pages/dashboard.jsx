@@ -6,7 +6,6 @@ export default function Dashboard() {
     return (
         <div style={{ maxWidth: 900, margin: '30px auto' }}>
             <h1>{t('appTitle')}</h1>
-
         </div>
     );
 }
