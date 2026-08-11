@@ -41,7 +41,7 @@ Aby poprawnie uruchomić projekt, wykonaj poniższe kroki:
 
 1.  **Baza danych**: Utwórz bazę danych MySQL, importując plik `Baza_Danych_I_Dane.sql`.
 2.  **Konfiguracja**: Skonfiguruj połączenie z bazą (host, użytkownik, hasło) w pliku `Backend/config/database.js`.
-3.  **Automatyczne uruchomienie**: Uruchom plik `run.bat` znajdujący się w głównym katalogu projektu[cite: 1]. Skrypt ten:
+3.  **Automatyczne uruchomienie**: Uruchom plik `run.bat` znajdujący się w głównym katalogu projektu. Skrypt ten:
     *   Pobierze zależności (`npm install`) dla backendu i frontendu.
     *   Uruchomi serwer Node.js (Backend: `http://localhost:3000`).
     *   Uruchomi serwer deweloperski React (Frontend: `http://localhost:5173`).
